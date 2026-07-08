@@ -5,11 +5,11 @@ class DetailPage extends StatelessWidget {
   final GoogleOffice googleOffice;
   final String? googleOfficeId;
 
-  const DetailPage({
+  DetailPage({
     super.key,
-    required this.googleOffice,
-    this.googleOfficeId,
-  });
+    GoogleOffice? googleOffice,
+    this.googleOfficeId
+  }) : googleOffice = googleOffice ?? listOfGoogleOffice.first;
 
   @override
   Widget build(BuildContext context) {

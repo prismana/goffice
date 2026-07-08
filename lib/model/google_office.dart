@@ -25,7 +25,7 @@ class GoogleOffice {
   }
 }
 
-final List<GoogleOffice> googleOffice = [
+final List<GoogleOffice> listOfGoogleOffice = [
   GoogleOffice(
     address: "Aabogade 15, 8200 Aarhus, Denmark",
     id: "aarhus",

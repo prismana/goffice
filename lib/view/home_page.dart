@@ -10,7 +10,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePage extends State<HomePage> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -19,24 +18,31 @@ class _HomePage extends State<HomePage> {
         title: Text('Goffice'),
       ),
       body: ListView.builder(
-        itemCount: googleOffice.length,
+        itemCount: listOfGoogleOffice.length,
         itemBuilder: (context, index) {
-          final office = googleOffice[index];
+          final office = listOfGoogleOffice[index];
 
           return OfficeCard(
             googleOffice: office,
             onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) {
-                return DetailPage(googleOffice: office);
-              }));
-              const snack = SnackBar(content: Text("Ihirrrr!"));
-              ScaffoldMessenger.of(context).showSnackBar(snack);
+              navigateToDetailPage(context, office);
             },
           );
         },
       ),
     );
   }
+}
+
+void navigateToDetailPage(BuildContext context, GoogleOffice officeList) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) {
+        return DetailPage(googleOffice: officeList);
+      },
+    ),
+  );
 }
 
 class OfficeCard extends StatelessWidget {
@@ -59,28 +65,55 @@ class OfficeCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-
             // Image
             Expanded(
               flex: 1,
-              child: Image.network(
-                googleOffice.image,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) return child;
-                  return Center(child: CircularProgressIndicator());
-                },
-                errorBuilder: (context, error, stackTrace) {
-                  return Center(child: Icon(Icons.error, color: Colors.red));
-                },
+              child: SizedBox(
+                height: 100,
+                child: Image.network(
+                  googleOffice.image,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return Center(child: CircularProgressIndicator());
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return Center(child: Icon(Icons.error, color: Colors.red));
+                  },
+                ),
               ),
             ),
 
             // Text
             Expanded(
               flex: 2,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [Text(googleOffice.name), Text(googleOffice.region)],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8.0,
+                  horizontal: 4.0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      googleOffice.name,
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      "Region: ${googleOffice.region}",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 12,
+                      ),
+                    ),
+                    Text(
+                      googleOffice.address,
+                      style: TextStyle(fontSize: 10),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
